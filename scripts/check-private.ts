@@ -14,6 +14,8 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Emails that may appear: the published contact and tooling/bot addresses in lockfiles and history.
 const allowedEmails = new Set([site.contactEmail.toLowerCase()]);
 const allowedEmailSuffix = '@users.noreply.github.com';
+// Reserved example domains (RFC 2606) are never real addresses.
+const exampleDomain = /@(?:[\w-]+\.)*example(?:\.(?:com|org|net))?$/;
 
 const ALNUM = /[A-Za-z0-9]/;
 const SEP = "[\\s_.'\u2019-]*";
@@ -41,7 +43,7 @@ export function findPrivate(text: string, terms: string[], opts: { skipPatterns?
       for (const m of text.matchAll(regex)) {
         if (name === 'email') {
           const email = m[0].toLowerCase();
-          if (allowedEmails.has(email) || email.endsWith(allowedEmailSuffix)) continue;
+          if (allowedEmails.has(email) || email.endsWith(allowedEmailSuffix) || exampleDomain.test(email)) continue;
         }
         hits.push({ term: name, index: m.index ?? 0 });
       }

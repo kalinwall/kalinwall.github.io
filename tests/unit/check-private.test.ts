@@ -74,3 +74,9 @@ describe('term variants and boundaries', () => {
     expect(hits).toEqual(['private-term-1']);
   });
 });
+
+describe('reserved example domains', () => {
+  it.each(['PLACEHOLDER@example.com', 'someone@test.example.org', 'a@b.example'])('does not flag %s', (email) => {
+    expect(names(`write to ${email}`)).toEqual([]);
+  });
+});
