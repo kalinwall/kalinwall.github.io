@@ -1,0 +1,11 @@
+---
+import { site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <p>{site.name} · {site.tagline}</p>
+  <p>
+    <a href={`mailto:${site.contactEmail}`}>Email</a>
+    <a href={site.linkedinUrl} rel="me">LinkedIn</a>
+  </p>
+</footer>
