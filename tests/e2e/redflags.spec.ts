@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test.describe('red-flag scanner demo', () => {
   test('runs by keyboard and shows flags with reasons', async ({ page }) => {
     await page.goto('/demos/red-flags/');
+    await page.waitForLoadState('networkidle');
     const northpeak = page.getByRole('radio', { name: /Northpeak Outdoor/ });
     await northpeak.focus();
     await page.keyboard.press('Space');

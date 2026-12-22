@@ -136,3 +136,18 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .passes li { margin: 0.4em 0; color: var(--muted); }
 .passes strong { color: var(--ink); }
 .proves-links { margin-top: calc(var(--space) * 3); color: var(--muted); }
+.field { display: grid; gap: 0.4em; font-weight: 600; }
+.field textarea {
+  font: 0.9rem/1.5 var(--font-mono); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8em; resize: vertical;
+}
+.field textarea[readonly] { color: var(--muted); }
+.demo-message { color: var(--muted); min-height: 1.6em; }
+.tasks-table { border-collapse: collapse; width: 100%; background: var(--surface); }
+.tasks-table caption { text-align: left; font-weight: 600; padding-bottom: 0.5em; }
+.tasks-table th, .tasks-table td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--line); }
+.email-draft { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space) calc(var(--space) * 1.25); }
+.email-draft .subject { font-weight: 600; margin: 0.3em 0; }
+.email-draft pre { white-space: pre-wrap; font: inherit; margin: 0; }
+.gate { display: flex; flex-wrap: wrap; gap: var(--space); align-items: center; }
+.gate-status { margin: 0; color: var(--muted); }
