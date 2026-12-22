@@ -1,0 +1,82 @@
+@import './tokens-a.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  letter-spacing: var(--head-tracking);
+  line-height: 1.15;
+}
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 calc(var(--space) * 1.5); }
+.label {
+  font-family: var(--label-font);
+  text-transform: var(--label-transform);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Header and footer */
+.site-header {
+  display: flex; flex-wrap: wrap; gap: var(--space); align-items: center; justify-content: space-between;
+  max-width: var(--page); margin: 0 auto; padding: calc(var(--space) * 1.25) calc(var(--space) * 1.5);
+}
+.site-header .brand { font-family: var(--font-head); font-weight: var(--head-weight); color: var(--ink); text-decoration: none; font-size: 1.1rem; }
+.site-header nav { display: flex; gap: calc(var(--space) * 1.25); font-size: 0.95rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover, .site-header nav a.contact { color: var(--ink); }
+.site-footer {
+  max-width: var(--page); margin: calc(var(--space) * 5) auto 0; padding: calc(var(--space) * 2) calc(var(--space) * 1.5);
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space);
+}
+.site-footer p { margin: 0; }
+.site-footer a { margin-left: var(--space); }
+
+/* Hero */
+.hero { padding: calc(var(--space) * 4) 0 calc(var(--space) * 3); background: var(--grid-bg); }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 0.4em 0 0.3em; max-width: 18ch; }
+.hero .lede { font-size: 1.25rem; color: var(--muted); max-width: var(--measure); margin: 0; }
+
+/* Number strip */
+.number-strip { margin: calc(var(--space) * 2) 0; }
+.number-strip dl {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px;
+  margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.number-strip dl > div { background: var(--surface); padding: calc(var(--space) * 1.25); }
+.number-strip dt { font-family: var(--label-font); text-transform: var(--label-transform); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--muted); }
+.number-strip dd { margin: 0.25em 0 0; font-family: var(--font-head); font-size: 2.2rem; font-weight: var(--head-weight); color: var(--ink); }
+.number-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.6em; }
+
+/* Sections and cards */
+.section { padding: calc(var(--space) * 3) 0; }
+.section > h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 0.3em; }
+.section > .intro { color: var(--muted); max-width: var(--measure); margin: 0 0 calc(var(--space) * 1.75); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: calc(var(--space) * 1.25); }
+.card {
+  display: flex; flex-direction: column; gap: 0.5em;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: calc(var(--space) * 1.5); color: var(--ink); text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card h3 { margin: 0; font-size: 1.25rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.card .metric { margin-top: auto; padding-top: 0.75em; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
