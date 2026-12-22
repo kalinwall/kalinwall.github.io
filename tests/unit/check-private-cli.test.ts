@@ -48,4 +48,12 @@ describe('check-private CLI', () => {
     });
     expect(r.status).toBe(1);
   });
+
+  it('skips binary files such as images', () => {
+    const r = repo((dir, git) => {
+      writeFileSync(join(dir, 'shot.png'), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0x01]), Buffer.from(' Acme Widgets ')]));
+      git('add -A'); git('commit -q -m init');
+    });
+    expect(r.status).toBe(0);
+  });
 });

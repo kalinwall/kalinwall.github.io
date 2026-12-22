@@ -80,7 +80,10 @@ function main() {
 
   for (const file of sh('git ls-files').split('\n').filter(Boolean)) {
     if (!existsSync(file)) continue;
-    const text = readFileSync(file, 'utf8');
+    const bytes = readFileSync(file);
+    // Binary files (images, fonts) are skipped, the way git diff treats them: a NUL byte near the start.
+    if (bytes.subarray(0, 8000).includes(0)) continue;
+    const text = bytes.toString('utf8');
     // Guard files hold example pattern matches by design; private terms still apply to them.
     const skipPatterns = guardFiles.includes(file);
     for (const hit of findPrivate(text, terms, { skipPatterns })) problems.push(`${file}: ${hit.term}`);

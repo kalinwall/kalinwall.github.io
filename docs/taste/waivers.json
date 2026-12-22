@@ -15,11 +15,6 @@
     "reason": "Static site with no backend by the owner's choice; contact is a mailto link, no form."
   },
   {
-    "check": "text-contrast",
-    "target": "div.col.custom",
-    "reason": "White text sits on the green column (#185a49, 8.1:1); the checker reads the neighbouring grey column as its ground."
-  },
-  {
     "check": "card-visual",
     "target": "ol.index",
     "reason": "The twelve systems are a text index by design; each links to a page with its own flow diagram."
