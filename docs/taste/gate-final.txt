@@ -1,0 +1,152 @@
+gate: the page changed after the build closed (rounds used up): this run checks the edit once (round 7 of 7), and its verdict is the one to report; a closed build gives no rounds back for fixing
+gate: [0 s] checking site/index.html: about 2-4 minutes on a CPU Chrome, 9.5 minutes at most; keep this command in the foreground until its GATE: line
+gate: [0 s] consistency.mjs at 1440,390 and the 320 pass (about 1-3 minutes) ...
+gate: [30 s] consistency.mjs at 1440,390 and the 320 pass: still running (30 s)
+gate: [60 s] consistency.mjs at 1440,390 and the 320 pass: still running (60 s)
+gate: [90 s] consistency.mjs at 1440,390 and the 320 pass: still running (90 s)
+gate: [120 s] consistency.mjs at 1440,390 and the 320 pass: still running (120 s)
+gate: [150 s] consistency.mjs at 1440,390 and the 320 pass: still running (150 s)
+gate: [180 s] consistency.mjs at 1440,390 and the 320 pass: still running (180 s)
+gate: [208 s] consistency.mjs at 1440,390 and the 320 pass: done in 208 s
+gate: [208 s] the layout check at 1440x900,390x844 (about 10-60 s) ...
+gate: [223 s] the layout check at 1440x900,390x844: done in 15 s
+gate: [223 s] copy-lint ...
+gate: [223 s] copy-lint: done in 0 s
+gate: [223 s] motion-lint ...
+gate: [223 s] motion-lint: done in 0 s
+gate: rounds used up; 38 FAIL open
+  FAIL text-only        section#enquiry "Want this for your team?"  [1440, 390]
+       the closing section is only text: no picture, icon, mock or effect in it
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL card-visual      section#outcome > div.wrap > ol.pairs "Weekly client update ~13 hrs ~2 hrs Meet"  [1440, 390]
+       6 cards hold only text: no picture, icon, UI fragment or effect in any of them
+       fix: give the cards a visual: an inset panel with a UI fragment, a photograph or real icons
+  FAIL card-visual      section#run > div.wrap > ol.run "Call recording The meeting is recorded a"  [1440, 390]
+       5 cards hold only text: no picture, icon, UI fragment or effect in any of them
+       fix: give the cards a visual: an inset panel with a UI fragment, a photograph or real icons
+  FAIL card-visual      section#scale > div.wrap > ul.scale "7plugins One per role, delivered to ever"  [1440]
+       4 cards hold only text: no picture, icon, UI fragment or effect in any of them
+       fix: give the cards a visual: an inset panel with a UI fragment, a photograph or real icons
+  FAIL container-edges  section#work > div.wrap > ol.index > li:nth-of-type(1) "Claude org setup & governanceAn or  [1440]
+       2 text blocks start at x 80px, so move the text within 2px of the wrap edge at 64px or a split line at 621, 732, 843px. (also "Multi-instance desktop setupTwo ") (SR-6)
+  FAIL container-edges  section#demos > div.wrap > div.mock "Red-flag scan · Northpeak Outdoor (ficti"  [1440]
+       The wide div runs from x 64 to 929px, so size it to reach the wrap edges at 64 and 1376px within 2px. (SR-6)
+  FAIL container-edges  section#run > div.wrap > div.mock "Draft · Recap and next stepsWaiting for "  [1440]
+       The wide div runs from x 287 to 1376px, so size it to reach the wrap edges at 64 and 1376px within 2px. (SR-6)
+  FAIL too-much-text    #outcome "Six workflows, a fraction of the hours"  [1440]
+       #outcome "Six workflows, a fraction of the hours" holds 66 running words (40 beside its heading at most)
+       fix: cut "Meeting → tasks → recap email ~7 hrs ~2 hrs" (8 words, #outcome li) first
+  FAIL too-much-text    #run "One client call, start to finish"  [1440]
+       #run "One client call, start to finish" holds 56 running words (40 beside its heading at most)
+       fix: cut "Action items Owners and due dates come from what people said..." (11 words, #run li) first
+  FAIL too-much-text    #compare "Safe on live client accounts"  [1440]
+       #compare "Safe on live client accounts" holds 45 running words (40 beside its heading at most)
+       fix: cut "Reads back every draft and won't send without a yes" (10 words, #compare li) first
+  FAIL too-much-text    #work "All twelve systems"  [1440]
+       #work "All twelve systems" holds 272 running words (40 beside its heading at most)
+       fix: cut "Custom MCP servers Google Ads, Meta and Shopify servers writ..." (26 words, #work li) first
+  FAIL too-much-text    #about-section "Who builds it"  [1440]
+       #about-section "Who builds it" holds 108 running words (40 beside its heading at most)
+       fix: cut "Since early 2026 I've built an AI operating system for marke..." (49 words, #about p) first
+  FAIL too-much-text    #about-section "Who builds it" #about p  [1440]
+       a paragraph of 49 words in #about-section "Who builds it" (40 at most): "Since early 2026 I've built an AI operating system for marke..."
+       fix: cut it to two short sentences, or set what is a list as a list
+  FAIL too-much-text    #demos "Run the scanner yourself" #demos p.lead  [1440]
+       a lead of 20 words in #demos "Run the scanner yourself" (18 at most): "A real result from the scanner demo. Pick a fictional store ..."
+       fix: one sentence: what the heading means for the visitor
+  FAIL cramped          #outcome "Six workflows, a fraction of the hours"  [1440]
+       #outcome "Six workflows, a fraction of the hours" is padded top 59px and bottom 68px from its content at 1440px (104 at least; on one ground with its neighbours: 108px above and 127px below between the contents, 208 at l
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #run "One client call, start to finish"  [1440]
+       #run "One client call, start to finish" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 127px above and 123px below between the contents, 208 at least); #ru
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #demos "Run the scanner yourself"  [1440]
+       #demos "Run the scanner yourself" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 123px above and 123px below between the contents, 208 at least); #demos "R
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #compare "Safe on live client accounts"  [1440]
+       #compare "Safe on live client accounts" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 123px above and 123px below between the contents, 208 at least); #co
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #scale "Shipped like software to a whole team"  [1440]
+       #scale "Shipped like software to a whole team" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 123px above and 123px below between the contents, 208 at leas
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #work "All twelve systems"  [1440]
+       #work "All twelve systems" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 123px above and 123px below between the contents, 208 at least); #work "All twelv
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #about-section "Who builds it"  [1440]
+       #about-section "Who builds it" is padded top 59px and bottom 64px from its content at 1440px (104 at least; on one ground with its neighbours: 123px above and 128px below between the contents, 208 at least); #about-secti
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL cramped          #enquiry "Want this for your team?"  [1440]
+       #enquiry "Want this for your team?" is padded top 64px and bottom 68px from its content at 1440px (104 at least; on one ground with its neighbours: 128px above between the contents, 208 at least); #enquiry "Want this for
+       fix: keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact
+  FAIL motion-missing   the scroll moments  [1440]
+       no scroll-driven moment with a range a visitor sees: one at least (a part that follows the scroll by about 80px or .15 of scale, or a held stage whose content changes); too small to count: p.figure in #outcome "Six workf
+       fix: build the big moment the plan dealt, or a move that suits the content at the kit range: a pin with steps, a scrub, a horizontal pan, a sticky stack, a 96px parallax marked data-move (a picture moves on scroll only as the
+  FAIL motion-big       (the page)  [1440]
+       the page has no big moment: nothing is held on screen for a screen of scroll or more while it changes (reveals, parallax and small scrubs pass by with the page)
+       fix: build the big moment the plan dealt, as dealt (its big moment line: the scene, or the kit section with its pin, sizes and range kept): a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of
+  FAIL nav              section#top > div.wrap > nav.menu  [390]
+       the nav has no bar, and its pieces sit past the content's edges (0-390px against 20-370px)
+       fix: make the nav one bar from the content's left edge to its right edge, with every link and action inside it
+  FAIL still-wrong      counter span  [390]
+       content is hidden without script
+       fix: 
+  FAIL still-wrong      counter h1  [390]
+       content is hidden without script
+       fix: 
+  FAIL still-wrong      counter p  [390]
+       content is hidden without script
+       fix: 
+  FAIL still-wrong      counter a  [390]
+       content is hidden without script
+       fix: 
+  FAIL edge-left        #demos p.lead "A real result from the scanner d"  [1440]
+       starts at x 957.9; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #demos div.action "Open the scannerOr try the meeti"  [1440]
+       starts at x 957.9; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #compare div.col.custom "The email module I builtPulls th"  [1440]
+       starts at x 734.4; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #about-section div.mock "How strategy hands work to engin"  [1440]
+       starts at x 846.1; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #enquiry div.action "Email meLinkedIn"  [1440]
+       starts at x 846.1; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        footer.site-footer p.footer-links "EmailLinkedIn"  [1440, 390]
+       starts at x 1262.5; the lines are 64 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        footer.site-footer p "Kalin Wall · AI Operations for M"  [390]
+       starts at x 20; the lines are 0 and the column starts
+       fix: start it on the .wrap left line
+  FAIL ask-outcome      copy #work (show)
+       "See all twelve systems" at #work: the target shows only a label or has no visible content.
+       fix: Show the requested content. List anything still needed under Client must supply. (references/copy.md)
+  FAIL ask-outcome      copy #enquiry (send)
+       "Email me" at #enquiry: "Email me" leads to mailto:kalin.wall@gmail.com with no receiving form.
+       fix: Supply the fields and receiving endpoint, or open an email draft (the form's action a mailto:) whose button says the action and that an email opens ("Book a table by email"), with no line under it, and list the endpoint 
+  WAIVED card-visual section#work > div.wrap > ol.index "Claude org setup & governance An org-lev": The twelve systems are a text index by design; each links to a page with its own flow diagram.
+  WAIVED text-contrast div.wrap > div.col.custom > ul > li:nth-of-type(1) "Pulls the live signature eve: White text sits on the green column (#185a49, 8.1:1); the checker reads the neighbouring grey column as its ground.
+waiver ignored for row-gap "ol.pairs": matches no open finding. Entry format: {"check":"text-only","target":"section#enquiry \"Want this for your team?\"","reason":"<specific reason, 12+ characters>"}
+waiver ignored for cta "article.flag": matches no open finding. Entry format: {"check":"text-only","target":"section#enquiry \"Want this for your team?\"","reason":"<specific reason, 12+ characters>"}
+waiver ignored for ask-outcome "#enquiry": a copy tic is waived only by its whole where, as the gate prints it. Entry format: {"check":"ask-outcome","target":"copy #work (show)","reason":"<specific reason, 12+ characters>"}
+  13 WARN (not blocking; fix each, or name in the report why the page keeps it):
+  WARN own-count        page: 9 sections include 1 own sections
+  WARN thin-section     #enquiry: 18 words outside headings. Merge with a neighbour or show the fact that earns this section.
+  WARN heading-pair     div.wrap > ul.scale > li:nth-of-type(1) > span.num "7plugins": “Shipped like software to a whole team” and “7plugins” read as consecutive headings. Put the supporting fact in the lead.
+  WARN copy             copy-headline ("AI operations, built for marketing teams": no category known to check); copy-length (78 words per screen of occupied copy height; heaviest section "All twe); copy-stat-strip (stat strip x2); copy-heading-label (a short line directly above a heading reads as a label)
+  WARN heading-scale    h2#outcome-h "Six workflows, a fraction of the hours": set the heading larger than the text under it, or that text smaller: the heading reads first
+  WARN entrance-heavy   li (+1 more): The entrance travels 40px (the copy rises 16 to 28px; only the dealt data-enter moves a picture or window further).
+  WARN view-thin        #run (+2 more): Give the main view seven columns and a complete working state. Reflow its content at phone width.
+  WARN picture-sparse   (the page): Show the subject of a section with a different view of the actual work.
+  WARN share-meta       head: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  WARN close-unanswered section#enquiry > div > h2#enquiry-h "Want this for your team?": Bring the opening visitor back to their next step.
+  WARN word-budget      (the page): cut sentences before sections until the page sits near the plan's words line; a picture says what a paragraph would. A page that keeps it says why in 
+  WARN scene-flat       (the page): build the plan's scenes: in two sections after the hero let one thing hold the screen (a photograph in the grid at 8 of 12 columns or wider, the produ
+  ... 1 more WARN in gate.json
+  Try a live demo -> show — works
+  See all twelve systems -> show — pretends: the target shows only a label or has no visible content
+  Email me -> send — pretends: "Email me" leads to mailto:kalin.wall@gmail.com with no receiving form
+Stop fixing: put these open FAILs and the waivers in your report, then finish. Any later edit to the page is checked once by the next run (one round: its verdict is the one to report); it gives no rounds back.
+GATE: OPEN 38 (rounds used up)

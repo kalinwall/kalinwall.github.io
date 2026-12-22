@@ -8,9 +8,9 @@
   --bg: #fcfcfa;
   --surface: #f2f2ee;
   --ink: #131416;
-  --muted: #55585e;
+  --muted: #4b4e53;
   --line: #dcdcd6;
-  --accent: #1d6b57;
+  --accent: #185a49;
   --accent-ink: #ffffff;
   --radius: 10px;
   --shadow: none;
@@ -18,6 +18,6 @@
   --label-font: var(--font-body);
   --space: 1.1rem;
   --measure: 62ch;
-  --page: 1240px;
+  --page: 1440px;
   --grid-bg: none;
 }

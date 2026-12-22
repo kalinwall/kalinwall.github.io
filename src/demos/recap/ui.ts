@@ -35,7 +35,7 @@ function renderRecap(results: HTMLElement, recap: Recap) {
 
   const email = el('section', 'email-draft');
   email.setAttribute('aria-label', 'Drafted recap email');
-  email.append(el('p', 'label', 'Drafted email'), el('p', 'subject', `Subject: ${recap.email.subject}`), el('pre', 'body', recap.email.body));
+  email.append(el('p', 'email-title', 'Drafted email'), el('p', 'subject', `Subject: ${recap.email.subject}`), el('pre', 'body', recap.email.body));
 
   const gate = createGate(recap);
   const status = el('p', 'gate-status', gateText.draft);

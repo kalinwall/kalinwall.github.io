@@ -13,22 +13,19 @@ interface Props {
   metric?: string;
   flow: string[];
 }
-const { id, title, order, summary, proves, metric, flow } = Astro.props;
+const { id, title, summary, proves, metric, flow } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
 <Base title={`${title} · ${site.name}`} description={summary}>
   <article class="wrap case-study">
-    <p class="label"><a href={`${base}#work`}>Work</a> / {String(order).padStart(2, '0')}</p>
+    <p class="crumb"><a href={`${base}#work`}>All twelve systems</a></p>
     <h1>{title}</h1>
     <p class="lede">{summary}</p>
-    <ul class="proves" aria-label="Skills shown">
-      {proves.map((p) => <li>{p}</li>)}
-    </ul>
-    {metric && <p class="metric">{metric}</p>}
+    <p class="shows">Shows {proves.length > 1 ? `${proves.slice(0, -1).join(', ')} and ${proves[proves.length - 1]}` : proves[0]}.{metric && <> <strong>{metric}.</strong></>}</p>
     <Flow steps={flow} label={`${title}: flow`} />
     <div class="prose"><slot /></div>
     {id === 'skills-automation' && <WorkflowTable />}
-    <p class="back"><a href={`${base}#work`}>← All capabilities</a></p>
+    <p class="back"><a href={`${base}#work`}>Back to all twelve systems</a></p>
   </article>
 </Base>

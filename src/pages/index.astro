@@ -17,12 +17,12 @@ const maxBefore = Math.max(...workflows.map(monthlyBeforeMin));
 const hrs = (min: number) => (min < 60 ? `~${Math.round(min)} min` : `~${Math.round(min / 60)} hrs`);
 
 const layers = [
-  { name: 'Your platforms', detail: 'Ads, store, email, analytics', shade: 5, custom: false },
-  { name: 'Custom connectors', detail: `${build.mcpServers} MCP servers and my own API clients`, shade: 0, custom: true },
-  { name: 'Decision rules', detail: `${build.ruleFiles} rule files of senior judgment`, shade: 30, custom: false },
-  { name: 'Workflows', detail: `${build.workflows} one-command workflows`, shade: 62, custom: false },
-  { name: 'Safeguards', detail: 'Approval, read-back, tests', shade: 76, custom: false },
-  { name: 'Your team', detail: 'One system for everyone', shade: 90, custom: false },
+  { name: 'Your platforms', shade: 5, custom: false },
+  { name: 'Custom connectors', shade: 0, custom: true },
+  { name: 'Decision rules', shade: 30, custom: false },
+  { name: 'Workflows', shade: 62, custom: false },
+  { name: 'Safeguards', shade: 76, custom: false },
+  { name: 'Your team', shade: 90, custom: false },
 ];
 
 const store = stores[0];
@@ -31,68 +31,88 @@ const label = (id: string) => rules.find((r) => r.id === id)?.label ?? id;
 const sample = samples[0];
 const runSteps = [
   ['Call recording', 'The meeting is recorded and transcribed.'],
-  ['Action items', 'Owners and due dates are pulled from what people said.'],
-  ['Approval', 'A person checks the tasks before anything is created.'],
+  ['Action items', 'Owners and due dates come from what people said.'],
+  ['Approval', 'A person checks the tasks first.'],
   ['Tasks created', 'Approved tasks land on the project board.'],
-  ['Recap drafted', 'The client email is drafted and waits for a send.'],
+  ['Recap drafted', 'The client email waits for a send.'],
 ];
+const handoffTree = `handoffs/
+  inbox/2026-11-04-pacing-alerts/
+    HANDOFF.md    goal, scope, done-when
+    files/        reference specs
+    STATUS.md     written by engineering only
+  threads/2026-11-06-scope-question/
+    01-director-to-engineering.md
+    02-engineering-to-director.md
+    status        open | closed`;
 ---
 
 <Base title={`${site.name} · ${site.tagline}`} description="Custom-built AI operations for marketing teams and agencies: connectors, decision rules, workflows and safeguards, running in production." bare>
   <section class="ts-exploded" id="top" data-signature data-own data-enter="rise">
-    <nav class="menu" aria-label="Primary">
-      <a class="skip-link" href="#outcome">Skip to content</a>
-      <a rel="home" href={base}>{site.name}</a>
-      <a href="#work">The work</a>
-      <a href={`${base}demos/red-flags/`}>Demos</a>
-      <a class="contact" href={`mailto:${site.contactEmail}`}>Contact</a>
-    </nav>
-    <div class="work">
-      <ol class="layers" aria-label="The system, layer by layer, from your platforms to your team">
-        {layers.map((l, i) => (
-          <li class={l.custom ? 'custom' : ''} style={`--shade:${l.shade};--lift:${i}`}>
-            <span class="name">{l.name}</span>
-            <span class="detail">{l.detail}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-    <h1 class="title">AI operations, built for marketing teams</h1>
-    <p class="context">Connectors, rules, workflows and safeguards that turn AI tools into a system your team runs daily.</p>
-    <div class="action">
-      <a class="ts-button" href={`${base}demos/red-flags/`}>Try a live demo</a>
-      <a class="quiet-link" href="#work">See all twelve systems</a>
+    <div class="wrap">
+      <nav class="menu" aria-label="Primary">
+        <a class="skip-link" href="#outcome">Skip to content</a>
+        <a rel="home" href={base}>{site.name}</a>
+        <a class="wide-only" href="#work">The work</a>
+        <a href="#demos">Demos</a>
+        <a class="contact" href={`mailto:${site.contactEmail}`}>Contact</a>
+      </nav>
+      <div class="work">
+        <ol class="layers" aria-label="The system, layer by layer, from your platforms to your team">
+          {layers.map((l, i) => (
+            <li class={l.custom ? 'custom' : ''} style={`--shade:${l.shade};--lift:${i}`}>
+              <span class="name">{l.name}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <h1>AI operations, built for marketing teams</h1>
+      <p class="context">Connectors, rules, workflows and safeguards, running daily across 10 ecom accounts.</p>
+      <div class="action">
+        <a class="ts-button" href="#demos">Try a live demo</a>
+        <a class="quiet-link" href="#work">See all twelve systems</a>
+      </div>
     </div>
   </section>
 
-  <div class="ts-flow wrap">
-    <section class="piece-outcome" id="outcome" aria-labelledby="outcome-h" data-move="bars">
-      <h2 class="heading" id="outcome-h"><span class="big">{display.monthlyBefore} → {display.monthlyNow}</span> hours a month, for one strategist</h2>
-      <ol class="pairs work" aria-label="Six workflows, before and now">
+  <section class="flow piece-outcome" id="outcome" aria-labelledby="outcome-h" data-move="bars">
+    <div class="wrap">
+      <h2 id="outcome-h">Six workflows, a fraction of the hours</h2>
+      <p class="figure">{display.monthlyBefore} → {display.monthlyNow} hours<small>a month, for one strategist</small></p>
+      <ol class="pairs" aria-label="Six workflows, monthly hours before and now">
         {workflows.map((w) => (
           <li>
             <span class="what">{w.name}</span>
-            <span class="bar before"><span>{hrs(monthlyBeforeMin(w))}</span><span style={`--w:${(monthlyBeforeMin(w) / maxBefore) * 100}`}></span></span>
-            <span class="bar now"><span>{hrs(monthlyNowMin(w))}</span><span style={`--w:${(monthlyNowMin(w) / maxBefore) * 100}`}></span></span>
+            <span class="bar before"><span>{hrs(monthlyBeforeMin(w))}</span><span class="track"><span class="fill" style={`--w:${(monthlyBeforeMin(w) / maxBefore) * 100}`}></span></span></span>
+            <span class="bar now"><span>{hrs(monthlyNowMin(w))}</span><span class="track"><span class="fill" style={`--w:${(monthlyNowMin(w) / maxBefore) * 100}`}></span></span></span>
           </li>
         ))}
       </ol>
-      <p class="context">Running daily across 10 ecom accounts. Six recurring workflows used to take <strong>{display.monthlyBefore} hours a month</strong>; now each run takes a minute or two to review. That's {display.yearly} hours a year back for strategy. Estimates from one strategist's real volume.</p>
-    </section>
+      <p class="lead">Across 10 ecom accounts, <strong>{display.yearly} hours a year</strong> go back to strategy. Estimates, one strategist.</p>
+    </div>
+  </section>
 
-    <section class="piece-run" id="run" aria-labelledby="run-h">
-      <h2 class="heading" id="run-h">One client call, from recording to recap</h2>
-      <ol class="run work">
+  <section class="flow piece-run" id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <h2 id="run-h" data-reveal>One client call, start to finish</h2>
+      <ol class="run">
         {runSteps.map(([step, detail]) => (
           <li><span class="step">{step}</span><span class="detail">{detail}</span></li>
         ))}
-        <li class="preview" aria-label="Example recap draft from a fictional call"><pre>{sample.recap.email.body}</pre></li>
       </ol>
-    </section>
+      <p class="lead">The draft below came from a sample call in the recap demo.</p>
+      <div class="mock" data-ui aria-label="Recap email drafted from a fictional call">
+        <div class="mock-top"><span>Draft · Recap and next steps</span><span>Waiting for approval</span></div>
+        <pre>{sample.recap.email.body}</pre>
+      </div>
+    </div>
+  </section>
 
-    <section class="piece-demo" id="demos" aria-labelledby="demo-h">
-      <div class="window work">
-        <div class="bar-top"><span>Red-flag scan · {store.name} (fictional)</span><span>{result.flags.length} flagged, {result.notFlagged.length} checked and left alone</span></div>
+  <section class="flow piece-demo" id="demos" aria-labelledby="demo-h">
+    <div class="wrap">
+      <h2 id="demo-h" data-reveal>Run the scanner yourself</h2>
+      <div class="mock" data-ui aria-label={`Red-flag scan result for ${store.name}, a fictional store`}>
+        <div class="mock-top"><span>Red-flag scan · {store.name} (fictional)</span><span>{result.flags.length} flagged · {result.notFlagged.length} left alone</span></div>
         {result.flags.map((f) => (
           <article class={`flag flag-${f.severity}`}>
             <h3>{label(f.ruleId)}</h3>
@@ -101,66 +121,100 @@ const runSteps = [
           </article>
         ))}
       </div>
-      <div class="other">
-        <h2 class="heading" id="demo-h">Run it yourself</h2>
-        <p>This is a real result from the scanner demo. Pick a fictional store and see which rules fire, and which ones hold back.</p>
-      </div>
+      <p class="lead">A real result from the scanner demo. Pick a fictional store and see which rules fire, and which hold back.</p>
       <div class="action">
         <a class="ts-button" href={`${base}demos/red-flags/`}>Open the scanner</a>
-        <p><a class="quiet-link" href={`${base}demos/meeting-recap/`}>Or try the meeting recap demo</a></p>
+        <a class="quiet-link" href={`${base}demos/meeting-recap/`}>Or try the meeting recap demo</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="piece-compare" id="compare" aria-labelledby="compare-h">
-      <h2 class="heading" id="compare-h">Where the stock connector stops, I build my own</h2>
-      <div class="compare-col stock work">
-        <h3>Stock email connector</h3>
+  <section class="flow piece-compare" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 id="compare-h" data-reveal>Safe on live client accounts</h2>
+      <div class="col stock">
+        <h3>A stock email connector</h3>
         <ul>
           <li>Drafts lose the signature and logo</li>
           <li>Replies can thread under the wrong message</li>
           <li>Nothing checks the draft after it's saved</li>
         </ul>
       </div>
-      <div class="compare-col custom other">
-        <h3>The module I built</h3>
+      <div class="col custom">
+        <h3>The email module I built</h3>
         <ul>
           <li>Pulls the live signature every time</li>
           <li>Replies to the last real message in the thread</li>
           <li>Reads back every draft and won't send without a yes</li>
         </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="piece-scale" id="scale" aria-labelledby="scale-h">
-      <h2 class="heading" id="scale-h">Shipped like software, to a whole team</h2>
-      <ul class="scale records">
-        <li><strong>{build.rolePlugins}</strong><span>role plugins, delivered to the whole team</span></li>
-        <li><strong>{build.commits}</strong><span>commits since August 2026</span></li>
-        <li><strong>{build.testFiles}</strong><span>test files guarding the shared code</span></li>
-        <li><strong>{build.hours}</strong><span>hours of building since early 2026</span></li>
+  <section class="flow piece-scale" id="scale" aria-labelledby="scale-h">
+    <div class="wrap">
+      <h2 id="scale-h" data-reveal>Shipped like software to a whole team</h2>
+      <ul class="scale">
+        <li><span class="num">{build.rolePlugins}<small>plugins</small></span><span class="what">One per role, delivered to everyone</span></li>
+        <li><span class="num">{build.commits}<small>commits</small></span><span class="what">Since August 2026</span></li>
+        <li><span class="num">{build.testFiles}<small>test files</small></span><span class="what">Guarding the shared code</span></li>
+        <li><span class="num">{build.hours}<small>hours</small></span><span class="what">Of building since early 2026</span></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="piece-index" id="work" aria-labelledby="index-h">
-      <h2 class="heading" id="index-h">All twelve systems</h2>
-      <ol class="index records">
+  <section class="flow piece-index" id="work" aria-labelledby="index-h">
+    <div class="wrap">
+      <h2 id="index-h">All twelve systems</h2>
+      <ol class="index">
         {capabilities.map((c) => (
           <li><a href={`${base}work/${c.id}/`}><span class="t">{c.data.title}</span><span class="s">{c.data.summary}</span></a></li>
         ))}
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="piece-role" aria-labelledby="about-h">
-      <h2 class="heading" id="about-h">Who builds it</h2>
-      <div class="context">
-        <About bare />
+  <section class="flow piece-role" id="about-section" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">Who builds it</h2>
+      <div class="about"><About bare /></div>
+      <div class="mock" data-ui aria-label="The handoff folder between the strategy and engineering instances">
+        <div class="mock-top"><span>How strategy hands work to engineering</span></div>
+        <pre class="tree">{handoffTree}</pre>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="piece-enquiry" id="enquiry" aria-labelledby="enquiry-h">
-      <h2 class="heading" id="enquiry-h">Want this for your team?</h2>
-      <p class="context">Tell me what your team does every week. I'll tell you what I'd build first.</p>
-      <div class="action"><a class="quiet-link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a><a class="quiet-link" href={site.linkedinUrl}>LinkedIn</a></div>
-    </section>
-  </div>
+  <section class="flow piece-enquiry" id="enquiry" aria-labelledby="enquiry-h">
+    <div class="wrap">
+      <h2 id="enquiry-h">Want this for your team?</h2>
+      <p class="lead">Tell me what your team does every week. I'll tell you what I'd build first.</p>
+      <div class="action">
+        <a class="ts-button" href={`mailto:${site.contactEmail}`}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="quiet-link" href={site.linkedinUrl}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4v-11Z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<script>
+  // Section headings rise in once as they're scrolled to.
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((n) => io.observe(n));
+
+  // The one scroll moment: the outcome figure lifts into place and the "now" bars draw as the section scrolls in.
+  const el = document.querySelector<HTMLElement>('[data-move="bars"]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)));
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+  }
+</script>

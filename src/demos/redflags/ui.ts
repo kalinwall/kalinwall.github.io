@@ -46,7 +46,7 @@ export function mountRedFlags(root: HTMLElement) {
     flagList.append(el('h2', '', result.flags.length ? `${result.flags.length} flagged` : 'Nothing flagged'));
     for (const f of result.flags) {
       const card = el('article', `flag flag-${f.severity}`);
-      card.append(el('p', 'label', `${f.severity} · rule: ${f.ruleId}`), el('h3', '', label(f.ruleId)), el('p', 'finding', f.finding), el('p', 'action', `Do next: ${f.action}`));
+      card.append(el('p', 'priority', f.severity === 'high' ? 'High priority' : 'Medium priority'), el('h3', '', label(f.ruleId)), el('p', 'finding', f.finding), el('p', 'action', `Do next: ${f.action}`));
       flagList.append(card);
     }
 

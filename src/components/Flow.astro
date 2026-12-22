@@ -8,7 +8,7 @@ const { steps, label } = Astro.props;
 
 <figure class="flow">
   <ol aria-label={label}>
-    {steps.map((step) => <li>{step}</li>)}
+    {steps.map((step, i) => <li style={`--i:${i * 4}`}>{step}</li>)}
   </ol>
-  <figcaption class="label">How it fits together</figcaption>
+  <figcaption>How it fits together, in order</figcaption>
 </figure>

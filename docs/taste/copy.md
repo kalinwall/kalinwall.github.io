@@ -14,9 +14,9 @@ Products: Custom MCP servers, integrations, workflows, decision rules, safeguard
 Assumed: none.
 
 Asks:
-- Try a live demo -> #demos : go
+- Try a live demo -> #demos : show
 - See all twelve systems -> #work : show
-- Get in touch -> #enquiry : send
+- Email me -> #enquiry : send
 
 ## Six questions, answered from the brief
 1. Who switched to them from what, and why? A 10-account agency ecom team, from stock connectors and personal setups, because results varied by person.
@@ -27,20 +27,20 @@ Asks:
 6. Three real customer messages? not in the brief
 
 ## Story
-Shape: exploded (the system shown as layers coming together), because the offer is the layer between tools and team.
+Shape: claim-proofs, because the page makes one claim (AI tools become a team system) and proves it with hours, a run, a live result, a comparison, scale and the full list.
 Thread: the six-workflow hours figure, from the opening claim to the outcome bars.
 Turn: #outcome | number | hours fall | axis: ~50 hours → ~7 hours
 Bookend: the close asks what the visitor's team does every week, the same layers applied to them.
 Spine:
 - H1: AI operations, built for marketing teams | beat: exploded | section: #top
-- ~50 → ~7 hours a month, for one strategist | beat: outcome | section: #outcome | joins the previous by: which means
-- One client call, from recording to recap | beat: sequence | section: #run | joins the previous by: so
-- Run it yourself | beat: window | section: #demos | joins the previous by: then
-- Where the stock connector stops, I build my own | beat: choice | section: #compare | joins the previous by: but
-- Shipped like software, to a whole team | beat: scale | section: #scale | joins the previous by: then
-- All twelve systems | beat: index | section: #work | joins the previous by: so
-- Who builds it | beat: role | section: #about | joins the previous by: which means
-- Close: Want this for your team? | beat: enquiry | section: #enquiry
+- Six workflows, a fraction of the hours | beat: claim | section: #outcome | joins the previous by: which means
+- One client call, start to finish | beat: mechanism | section: #run | joins the previous by: so
+- Run the scanner yourself | beat: proof | section: #demos | joins the previous by: then
+- Safe on live client accounts | beat: objection | section: #compare | joins the previous by: but
+- Shipped like software to a whole team | beat: proof | section: #scale | joins the previous by: then
+- All twelve systems | beat: proof | section: #work | joins the previous by: so
+- Who builds it | beat: role | section: #about-section | joins the previous by: which means
+- Close: Want this for your team? | beat: ask | section: #enquiry
 
 ## Voice card
 Register: 2 Plain expert, because buyers are operators who distrust hype.
@@ -59,13 +59,13 @@ Signature: #top | the system pulled apart into its six layers, from your platfor
 
 ## Draft
 H1: AI operations, built for marketing teams
-Lead: Connectors, rules, workflows and safeguards that turn AI tools into a system your team runs daily.
+Lead: Connectors, rules, workflows and safeguards, running daily across 10 ecom accounts.
 Button: Try a live demo
-H2: ~50 → ~7 hours a month, for one strategist
-H2: One client call, from recording to recap
-H2: Run it yourself
-H2: Where the stock connector stops, I build my own
-H2: Shipped like software, to a whole team
+H2: Six workflows, a fraction of the hours
+H2: One client call, start to finish
+H2: Run the scanner yourself
+H2: Safe on live client accounts
+H2: Shipped like software to a whole team
 H2: All twelve systems
 H2: Who builds it
 H2: Want this for your team?
