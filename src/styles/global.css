@@ -151,3 +151,8 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .email-draft pre { white-space: pre-wrap; font: inherit; margin: 0; }
 .gate { display: flex; flex-wrap: wrap; gap: var(--space); align-items: center; }
 .gate-status { margin: 0; color: var(--muted); }
+
+/* About */
+.about .prose p { margin: 0 0 1em; }
+.build-facts { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 1.5); list-style: none; padding: 0; margin: calc(var(--space) * 1.5) 0 0; color: var(--muted); font-size: 0.95rem; }
+.build-facts strong { display: block; font-family: var(--font-head); font-size: 1.6rem; color: var(--ink); }

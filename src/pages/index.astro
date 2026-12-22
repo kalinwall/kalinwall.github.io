@@ -1,25 +1,54 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NumberStrip from '../components/NumberStrip.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import About from '../components/About.astro';
 import { site } from '../config/site';
+
+const base = import.meta.env.BASE_URL;
+const capabilities = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title={`${site.name} · ${site.tagline}`} description="Custom-built AI operations for marketing teams and agencies.">
+<Base title={`${site.name} · ${site.tagline}`} description="Custom-built AI operations for marketing teams and agencies: MCP servers, integrations, workflows and safeguards, running in production.">
   <div class="wrap">
     <section class="hero">
       <p class="label">{site.tagline}</p>
       <h1>I build the custom layer that makes AI tools work for a marketing team.</h1>
       <p class="lede">Custom MCP servers, integrations, workflows and safeguards, running daily in production across 10 ecom accounts.</p>
     </section>
+
     <NumberStrip />
+
     <section class="section" id="work">
       <h2>What I build</h2>
-      <p class="intro">Twelve capabilities, each a working system.</p>
+      <p class="intro">Twelve capabilities, each one a working system. Built, not just configured.</p>
       <div class="cards">
-        <a class="card" href="#"><span class="label">01</span><h3>Claude org setup &amp; governance</h3><p>Managed settings, a private plugin marketplace and a release pipeline with canary machines.</p><span class="metric">7 role plugins · 1,420 commits</span></a>
-        <a class="card" href="#"><span class="label">02</span><h3>Custom MCP servers</h3><p>Google Ads, Meta and Shopify servers written from scratch, with plan-then-apply writes.</p><span class="metric">3 servers</span></a>
-        <a class="card" href="#"><span class="label">03</span><h3>Custom integrations</h3><p>Where the stock connector falls short, I build my own client and the control layer around it.</p><span class="metric">15+ tools wired</span></a>
+        {capabilities.map((c) => (
+          <CapabilityCard href={`${base}work/${c.id}/`} order={c.data.order} title={c.data.title} summary={c.data.summary} metric={c.data.metric} />
+        ))}
       </div>
     </section>
+
+    <section class="section" id="demos">
+      <h2>Try it</h2>
+      <p class="intro">Two working demos on fictional data. They run entirely in your browser.</p>
+      <div class="cards">
+        <a class="card" href={`${base}demos/red-flags/`}>
+          <span class="label">Demo</span>
+          <h3>Red-flag scanner</h3>
+          <p>Scan a fictional store's last six weeks. See which rules fire, what to do next, and what the rules deliberately leave alone.</p>
+          <span class="metric">6 decision rules</span>
+        </a>
+        <a class="card" href={`${base}demos/meeting-recap/`}>
+          <span class="label">Demo</span>
+          <h3>Meeting → tasks → recap</h3>
+          <p>Turn a call transcript into owned, dated tasks and a drafted recap email. Nothing sends until you approve it.</p>
+          <span class="metric">Approval gate built in</span>
+        </a>
+      </div>
+    </section>
+
+    <About />
   </div>
 </Base>

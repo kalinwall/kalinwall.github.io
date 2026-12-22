@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string;
+  order: number;
+  title: string;
+  summary: string;
+  metric?: string;
+}
+const { href, order, title, summary, metric } = Astro.props;
+---
+
+<a class="card" href={href}>
+  <span class="label">{String(order).padStart(2, '0')}</span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {metric && <span class="metric">{metric}</span>}
+</a>

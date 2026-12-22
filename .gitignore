@@ -27,3 +27,4 @@ pnpm-debug.log*
 .superpowers/
 test-results/
 playwright-report/
+dist-sub/

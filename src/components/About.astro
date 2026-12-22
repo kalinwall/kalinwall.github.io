@@ -1,0 +1,18 @@
+---
+import { display, build } from '../data/numbers';
+---
+
+<section class="section about" id="about">
+  <h2>About</h2>
+  <div class="prose">
+    <p>I'm Kalin Wall. I've spent seven years in agency performance marketing across paid social, search, email and lifecycle, and today I run ecom strategy for a book of client accounts.</p>
+    <p>Since early 2026 I've built an AI operating system for marketing teams, independently and on my own time. The entire Ecom team at Disruptive Advertising works inside it. For one strategist, six core workflows went from {display.monthlyBefore} hours a month to {display.monthlyNow}, and that time goes to strategy now.</p>
+    <p>I build the parts most AI setups skip: custom connectors, the rules that make analysis consistent, and the safeguards that make it safe to run on live client accounts.</p>
+  </div>
+  <ul class="build-facts" aria-label="Build at a glance">
+    <li><strong>{build.hours}</strong> hours of building</li>
+    <li><strong>{build.mcpServers}</strong> MCP servers from scratch</li>
+    <li><strong>{build.workflows}</strong> custom workflows</li>
+    <li><strong>{build.commits}</strong> commits on the team build</li>
+  </ul>
+</section>

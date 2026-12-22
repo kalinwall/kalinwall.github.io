@@ -1,5 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+// SITE_URL and SITE_BASE are set at launch (GitHub Pages user site vs. project site).
+export default defineConfig({
+  site: process.env.SITE_URL ?? 'https://example.github.io',
+  base: process.env.SITE_BASE ?? '/',
+  trailingSlash: 'ignore',
+});
