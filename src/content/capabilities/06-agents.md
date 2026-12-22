@@ -25,4 +25,4 @@ Agents report; they don't act. Tag changes stop at an unpublished draft for the 
 
 ## Results
 
-Cross-platform questions that took a morning of tab-switching come back as one answer, with the source of each number named.
+Cross-platform questions that took a morning of tab-switching come back as one answer, with the source of each number named. New agents are added as a team's data sources grow.

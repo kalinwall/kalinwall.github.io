@@ -22,7 +22,8 @@ const base = import.meta.env.BASE_URL;
     <p class="crumb"><a href={`${base}#work`}>All twelve systems</a></p>
     <h1>{title}</h1>
     <p class="lede">{summary}</p>
-    <p class="shows">Shows {proves.length > 1 ? `${proves.slice(0, -1).join(', ')} and ${proves[proves.length - 1]}` : proves[0]}.{metric && <> <strong>{metric}.</strong></>}</p>
+    <p class="shows">Shows {proves.length > 1 ? `${proves.slice(0, -1).join(', ')} and ${proves[proves.length - 1]}` : proves[0]}.</p>
+    {metric && <p class="today">Running today for one agency ecom team: <strong>{metric}</strong>. Each build is sized to the team it's for.</p>}
     <Flow steps={flow} label={`${title}: flow`} />
     <div class="prose"><slot /></div>
     {id === 'skills-automation' && <WorkflowTable />}

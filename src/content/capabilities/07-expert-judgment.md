@@ -31,3 +31,5 @@ Rules also say when *not* to flag something. Normal week-to-week variance, known
 ## Results
 
 The analysis is consistent across accounts and people. A new teammate's first audit follows the same standards as a senior strategist's. Try the red-flag scanner demo to see the rules fire, and see the ones that hold back.
+
+The rules are written for each team, from how its best people already decide.

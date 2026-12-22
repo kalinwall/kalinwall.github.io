@@ -29,4 +29,4 @@ Every skill that touches a client stops for approval before anything is sent or 
 
 ## Results
 
-The table below shows six core workflows before and after, for one strategist. The time that comes back goes to strategy.
+The ~60 workflows are the ones one team runs today; new ones are written from each team's own recurring work. The table below shows six core workflows before and after, for one strategist. The time that comes back goes to strategy.

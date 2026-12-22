@@ -19,7 +19,7 @@ I work in three layers.
 - **Control layers on the connectors I kept.** Per-client routing rules decide which account and which route every action takes for email marketing, SMS and ad platforms. An analytics query planner gets the most data out of each call and decides which of the returned numbers to trust.
 - **Connectors built from scratch** where nothing existed (see Custom MCP servers).
 
-Across the system, more than fifteen tools are wired in: project management, chat, email, calendar, analytics, tag management, ad platforms, ecommerce, email marketing, design and call recordings.
+For one agency ecom team today, more than fifteen tools are wired in: project management, chat, email, calendar, analytics, tag management, ad platforms, ecommerce, email marketing, design and call recordings. Any tool with an API can join the same way, so the list follows each team's stack.
 
 ## Safeguards
 

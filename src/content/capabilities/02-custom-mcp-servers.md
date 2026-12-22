@@ -30,3 +30,5 @@ Every change goes through two steps. The **plan** step returns exactly what woul
 ## Results
 
 The team asks questions in plain English and gets live numbers from the source, including late conversions the platform restates after the fact. There's no warehouse to keep in sync. Routine changes that took several screens in a platform UI now take one reviewed plan.
+
+Three platforms are covered today because that's what one team needed. Any platform with an API can get its own server the same way.

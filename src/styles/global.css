@@ -48,7 +48,8 @@ h1, h2, h3 {
 .case-study .lede { font-size: 1.2rem; color: var(--muted); max-width: var(--measure); margin: 0; }
 .crumb a, .back a { color: var(--ink); }
 .case-study .shows { color: var(--muted); max-width: var(--measure); margin-top: 1em; }
-.case-study .shows strong { color: var(--ink); font-weight: 600; }
+.case-study .today { color: var(--muted); max-width: var(--measure); margin-top: 0.4em; }
+.case-study .today strong { color: var(--ink); font-weight: 600; }
 .flow { margin: calc(var(--space) * 2) 0; }
 .flow ol { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
 .flow li {
