@@ -42,3 +42,10 @@ describe('findPrivate', () => {
     expect(findPrivate('xx Acme Widgets', terms)[0].index).toBe(3);
   });
 });
+
+describe('guard files', () => {
+  it('exempts only the guard\'s own pattern and fixture files', async () => {
+    const { guardFiles } = await import('../../scripts/check-private');
+    expect(guardFiles).toEqual(['scripts/patterns.ts', 'tests/unit/check-private.test.ts']);
+  });
+});

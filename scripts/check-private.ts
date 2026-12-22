@@ -6,6 +6,9 @@ import { site } from '../src/config/site';
 
 export type Hit = { term: string; index: number };
 
+// The guard's own patterns and test fixtures contain example matches by design.
+export const guardFiles = ['scripts/patterns.ts', 'tests/unit/check-private.test.ts'];
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Emails that may appear: the published contact and tooling/bot addresses in lockfiles and history.
@@ -57,12 +60,13 @@ function main() {
   const problems: string[] = [];
 
   for (const file of sh('git ls-files').split('\n').filter(Boolean)) {
-    if (!existsSync(file)) continue;
+    if (!existsSync(file) || guardFiles.includes(file)) continue;
     const text = readFileSync(file, 'utf8');
     for (const hit of findPrivate(text, terms)) problems.push(`${file}: ${hit.term}`);
   }
 
-  const history = sh(`git log -p --format=%n ${historyRange()}`);
+  const exclude = guardFiles.map((f) => `':(exclude)${f}'`).join(' ');
+  const history = sh(`git log -p --format=%n ${historyRange()} -- . ${exclude}`);
   for (const hit of findPrivate(history, terms)) problems.push(`commit history: ${hit.term}`);
 
   if (problems.length) {
