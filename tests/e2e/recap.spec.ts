@@ -14,6 +14,7 @@ test.describe('meeting recap demo', () => {
     await expect(page.locator('.tasks-table tbody tr')).toHaveCount(4);
     await expect(page.locator('.email-draft')).toContainText('Recap and next steps');
 
+    await expect(page.locator('.gate-status')).toHaveAttribute('role', 'status');
     const send = page.getByRole('button', { name: /^send/i });
     await expect(send).toBeDisabled();
     await page.getByRole('button', { name: /approve/i }).click();

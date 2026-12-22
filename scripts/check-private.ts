@@ -7,7 +7,7 @@ import { site } from '../src/config/site';
 export type Hit = { term: string; index: number };
 
 // The guard's own patterns and test fixtures contain example matches by design.
-export const guardFiles = ['scripts/patterns.ts', 'tests/unit/check-private.test.ts'];
+export const guardFiles = ['scripts/patterns.ts', 'tests/unit/check-private.test.ts', 'tests/unit/check-private-cli.test.ts'];
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -15,19 +15,36 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const allowedEmails = new Set([site.contactEmail.toLowerCase()]);
 const allowedEmailSuffix = '@users.noreply.github.com';
 
-export function findPrivate(text: string, terms: string[]): Hit[] {
+const ALNUM = /[A-Za-z0-9]/;
+const SEP = "[\\s_.'\u2019-]*";
+
+// Multi-word terms also match hyphenated, underscored, joined and apostrophe forms
+// (acme-widgets, acmewidgets.com, @acmewidgets). Boundaries use letters and digits only,
+// so a term before an underscore still matches.
+export function termRegex(term: string): RegExp {
+  const t = term.trim();
+  const words = t.split(/[^A-Za-z0-9]+/).filter(Boolean);
+  const multiWord = words.length > 1 && ALNUM.test(t[0]) && ALNUM.test(t[t.length - 1]);
+  const body = multiWord ? words.map(escape).join(SEP) : escape(t);
+  const lead = ALNUM.test(t[0]) ? '(?<![A-Za-z0-9])' : '';
+  const trail = ALNUM.test(t[t.length - 1]) ? '(?![A-Za-z0-9])' : '';
+  return new RegExp(`${lead}${body}${trail}`, 'gi');
+}
+
+export function findPrivate(text: string, terms: string[], opts: { skipPatterns?: boolean } = {}): Hit[] {
   const hits: Hit[] = [];
   terms.forEach((term, i) => {
-    const re = new RegExp(`(?<![\\w])${escape(term.trim())}(?![\\w])`, 'gi');
-    for (const m of text.matchAll(re)) hits.push({ term: `private-term-${i + 1}`, index: m.index ?? 0 });
+    for (const m of text.matchAll(termRegex(term))) hits.push({ term: `private-term-${i + 1}`, index: m.index ?? 0 });
   });
-  for (const { name, regex } of patterns) {
-    for (const m of text.matchAll(regex)) {
-      if (name === 'email') {
-        const email = m[0].toLowerCase();
-        if (allowedEmails.has(email) || email.endsWith(allowedEmailSuffix)) continue;
+  if (!opts.skipPatterns) {
+    for (const { name, regex } of patterns) {
+      for (const m of text.matchAll(regex)) {
+        if (name === 'email') {
+          const email = m[0].toLowerCase();
+          if (allowedEmails.has(email) || email.endsWith(allowedEmailSuffix)) continue;
+        }
+        hits.push({ term: name, index: m.index ?? 0 });
       }
-      hits.push({ term: name, index: m.index ?? 0 });
     }
   }
   return hits.sort((a, b) => a.index - b.index);
@@ -60,14 +77,25 @@ function main() {
   const problems: string[] = [];
 
   for (const file of sh('git ls-files').split('\n').filter(Boolean)) {
-    if (!existsSync(file) || guardFiles.includes(file)) continue;
+    if (!existsSync(file)) continue;
     const text = readFileSync(file, 'utf8');
-    for (const hit of findPrivate(text, terms)) problems.push(`${file}: ${hit.term}`);
+    // Guard files hold example pattern matches by design; private terms still apply to them.
+    const skipPatterns = guardFiles.includes(file);
+    for (const hit of findPrivate(text, terms, { skipPatterns })) problems.push(`${file}: ${hit.term}`);
   }
 
-  const exclude = guardFiles.map((f) => `':(exclude)${f}'`).join(' ');
-  const history = sh(`git log -p --format=%n ${historyRange()} -- . ${exclude}`);
-  for (const hit of findPrivate(history, terms)) problems.push(`commit history: ${hit.term}`);
+  const range = historyRange();
+  const hasCommits = (() => { try { sh('git rev-parse --verify --quiet HEAD'); return true; } catch { return false; } })();
+  if (hasCommits) {
+    // Author, committer and message of every commit.
+    const meta = sh(`git log --format='%an <%ae>%n%cn <%ce>%n%B' ${range}`);
+    for (const hit of findPrivate(meta, terms)) problems.push(`commit metadata: ${hit.term}`);
+    const exclude = guardFiles.map((f) => `':(exclude)${f}'`).join(' ');
+    const history = sh(`git log -p -m --format=%n ${range} -- . ${exclude}`);
+    for (const hit of findPrivate(history, terms)) problems.push(`commit history: ${hit.term}`);
+    const guardHistory = sh(`git log -p -m --format=%n ${range} -- ${guardFiles.join(' ')}`);
+    for (const hit of findPrivate(guardHistory, terms, { skipPatterns: true })) problems.push(`commit history (guard files): ${hit.term}`);
+  }
 
   if (problems.length) {
     console.error(`Private content found (${problems.length}):\n` + [...new Set(problems)].join('\n'));

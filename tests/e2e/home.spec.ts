@@ -41,16 +41,17 @@ test.describe('home page', () => {
     expect(all.match(/Disruptive Advertising/g) ?? []).toHaveLength(1);
   });
 
-  test('every internal link and asset resolves when served from a subpath', () => {
+  for (const [i, configured] of ['/kalinwall-ai-ops/', '/kalinwall-ai-ops'].entries()) test(`every internal link and asset resolves when served from subpath ${configured}`, () => {
     const base = '/kalinwall-ai-ops/';
-    execSync(`npx astro build --outDir dist-sub`, { env: { ...process.env, SITE_BASE: base }, stdio: 'ignore' });
+    const out = `dist-sub-${i}`;
+    execSync(`npx astro build --outDir ${out}`, { env: { ...process.env, SITE_BASE: configured }, stdio: 'ignore' });
     const broken: string[] = [];
-    for (const file of htmlFiles('dist-sub')) {
+    for (const file of htmlFiles(out)) {
       const html = readFileSync(file, 'utf8');
       for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
         if (!url.startsWith(base)) { broken.push(`${file}: ${url}`); continue; }
         const rel = url.slice(base.length);
-        const target = join('dist-sub', rel);
+        const target = join(out, rel);
         const ok = existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html')));
         if (!ok && rel !== '') broken.push(`${file}: ${url}`);
       }

@@ -23,7 +23,7 @@ export function buildEmail(tasks: Task[]): Recap['email'] {
 
 export function extract(transcript: string): Recap | Empty {
   const truncated = transcript.length > MAX_CHARS;
-  const text = truncated ? transcript.slice(0, MAX_CHARS) : transcript;
+  const text = (truncated ? transcript.slice(0, MAX_CHARS) : transcript).replace(/[\u2018\u2019]/g, "'");
   const tasks: Task[] = [];
 
   for (const raw of text.split(/\r?\n/)) {

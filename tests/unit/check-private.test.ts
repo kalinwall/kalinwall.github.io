@@ -46,6 +46,31 @@ describe('findPrivate', () => {
 describe('guard files', () => {
   it('exempts only the guard\'s own pattern and fixture files', async () => {
     const { guardFiles } = await import('../../scripts/check-private');
-    expect(guardFiles).toEqual(['scripts/patterns.ts', 'tests/unit/check-private.test.ts']);
+    expect(guardFiles).toEqual(['scripts/patterns.ts', 'tests/unit/check-private.test.ts', 'tests/unit/check-private-cli.test.ts']);
+  });
+});
+
+describe('term variants and boundaries', () => {
+  it.each(['acme-widgets', 'acmewidgets.com', '@acmewidgets', 'acme_widgets_report.csv', 'ACME  WIDGETS'])('flags the variant %j', (text) => {
+    expect(names(text)).toContain('private-term-1');
+  });
+
+  it('flags a term that ends in a symbol when text follows it', () => {
+    expect(findPrivate('send to jdoe@corp', ['jdoe@']).map((h) => h.term)).toContain('private-term-1');
+  });
+
+  it('does not turn a symbol-ending term into a bare word', () => {
+    expect(findPrivate('Weekly reports data', ['reports@']).map((h) => h.term)).toEqual([]);
+  });
+
+  it('matches apostrophe variants of a multi-word term', () => {
+    for (const text of ["Bobs Diner", "Bob's Diner", 'bobsdiner']) {
+      expect(findPrivate(text, ["Bob's Diner"]).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('can skip patterns but never private terms', () => {
+    const hits = findPrivate('acme widgets and pro bono', terms, { skipPatterns: true }).map((h) => h.term);
+    expect(hits).toEqual(['private-term-1']);
   });
 });

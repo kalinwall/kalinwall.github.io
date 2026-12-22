@@ -53,6 +53,7 @@ export const build = {
   mcpServers: 3,
   workflows: '~60',
   subagents: 4,
+  trackingAgents: 3,
   ruleFiles: 12,
   commits: '1,420',
   testFiles: 747,

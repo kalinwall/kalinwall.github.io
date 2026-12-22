@@ -39,6 +39,7 @@ function renderRecap(results: HTMLElement, recap: Recap) {
 
   const gate = createGate(recap);
   const status = el('p', 'gate-status', gateText.draft);
+  status.setAttribute('role', 'status');
   const approve = el('button', 'button secondary', 'Approve');
   const send = el('button', 'button', 'Send');
   approve.type = send.type = 'button';
@@ -48,6 +49,7 @@ function renderRecap(results: HTMLElement, recap: Recap) {
     status.textContent = gateText[gate.state()];
     approve.disabled = true;
     send.disabled = false;
+    send.focus();
   });
   send.addEventListener('click', () => {
     gate.send();

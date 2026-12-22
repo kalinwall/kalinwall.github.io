@@ -61,3 +61,10 @@ describe('meeting recap', () => {
     expect(gate.state()).toBe('sent');
   });
 });
+
+describe('pasted notes with typographic apostrophes', () => {
+  it('reads curly apostrophes like straight ones', () => {
+    const r = extract('Maya: I\u2019ll send the budget by Friday\nJon: Let\u2019s move the call\nSam: We\u2019ll ship it');
+    expect(isRecap(r) && r.tasks.map((t) => t.owner)).toEqual(['Maya', 'Jon', 'Sam']);
+  });
+});

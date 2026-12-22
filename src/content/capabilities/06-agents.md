@@ -3,7 +3,7 @@ title: "Agents"
 order: 6
 summary: "Specialist agents pull paid media, analytics and commerce data in parallel, monitor tracking and implement tag changes, each with narrow tools."
 proves: ["Multi-agent design", "Parallel data pulls", "Scoped permissions"]
-metric: "7 specialist agents"
+metric: "4 specialist agents · 3 tracking agents"
 flow: ["Main session", "Paid media agent", "Analytics agent", "Commerce data agent", "Merged, checked answer"]
 ---
 

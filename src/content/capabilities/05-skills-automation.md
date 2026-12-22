@@ -1,7 +1,7 @@
 ---
 title: "Skills & workflow automation"
 order: 5
-summary: "About 60 custom workflows turn recurring account work into one-command runs with a short human review."
+summary: "~60 custom workflows turn recurring account work into one-command runs with a short human review."
 proves: ["Workflow design", "Prompt and skill engineering", "Process automation"]
 metric: "~60 custom workflows"
 flow: ["Recurring task", "Skill with its own rules", "Live data pulled", "Draft produced", "1–2 minute review"]
