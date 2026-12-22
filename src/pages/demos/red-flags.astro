@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { stores } from '../../demos/redflags/stores';
+import { site } from '../../config/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title={`Red-flag scanner demo · ${site.name}`} description="Run a portfolio red-flag scan on a fictional store and see which rules fire, and which hold back.">
+  <div class="wrap demo" data-demo="red-flags">
+    <p class="label">Live demo · fictional data, runs in your browser</p>
+    <h1>Red-flag scanner</h1>
+    <p class="lede">The same kind of scan that watches a live portfolio, run here on a made-up store. Each flag names the rule that fired and what to do next. The rules also say when <em>not</em> to flag.</p>
+
+    <form class="demo-controls">
+      <fieldset>
+        <legend>Pick a store</legend>
+        {stores.map((s, i) => (
+          <label class="choice">
+            <input type="radio" name="store" value={s.id} checked={i === 0} />
+            <span><strong>{s.name}</strong> <span class="muted">{s.category}</span></span>
+          </label>
+        ))}
+      </fieldset>
+      <button type="submit" class="button">Run the scan</button>
+    </form>
+
+    <div role="status" aria-live="polite" class="stage-log"><ol></ol></div>
+    <div class="results"></div>
+
+    <p class="proves-links">This demo shows: <a href={`${base}work/expert-judgment/`}>expert judgment as code</a> and <a href={`${base}work/guardrails-testing/`}>guardrails</a>.</p>
+  </div>
+</Base>
+
+<script>
+  import { mountRedFlags } from '../../demos/redflags/ui';
+  const root = document.querySelector<HTMLElement>('[data-demo="red-flags"]');
+  if (root) mountRedFlags(root);
+</script>

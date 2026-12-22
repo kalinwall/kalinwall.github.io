@@ -106,3 +106,33 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .workflow-table th, .workflow-table td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--line); }
 .workflow-table tfoot { font-weight: 600; }
 .back { margin-top: calc(var(--space) * 3); }
+
+/* Demos */
+.demo { padding-top: calc(var(--space) * 2.5); }
+.demo > h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.3em 0; }
+.demo .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure); }
+.demo-controls { margin: calc(var(--space) * 2) 0; display: grid; gap: var(--space); max-width: 720px; }
+.demo-controls fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--space); margin: 0; }
+.demo-controls legend { padding: 0 0.4em; font-weight: 600; }
+.choice { display: flex; gap: 0.6em; align-items: baseline; padding: 0.4em 0; cursor: pointer; }
+.muted { color: var(--muted); font-size: 0.9em; }
+.button {
+  justify-self: start; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: var(--radius); padding: 0.7em 1.3em;
+}
+.button:disabled { opacity: 0.55; cursor: progress; }
+.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.stage-log ol { list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.stage-log li::before { content: '✓ '; color: var(--accent); }
+.results { display: grid; gap: calc(var(--space) * 1.5); margin-top: calc(var(--space) * 1.5); }
+.flags, .passes { display: grid; gap: var(--space); }
+.flags h2, .passes h2 { font-size: 1.3rem; margin: 0; }
+.flag { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: var(--space) calc(var(--space) * 1.25); }
+.flag-high { border-left-color: #b42318; }
+.flag h3 { margin: 0.2em 0; font-size: 1.15rem; }
+.flag p { margin: 0.3em 0; }
+.flag .action { color: var(--muted); }
+.passes ul { margin: 0; padding-left: 1.2em; }
+.passes li { margin: 0.4em 0; color: var(--muted); }
+.passes strong { color: var(--ink); }
+.proves-links { margin-top: calc(var(--space) * 3); color: var(--muted); }
