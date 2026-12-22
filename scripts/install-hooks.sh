@@ -3,7 +3,8 @@
 [ -d .git ] || exit 0
 cat > .git/hooks/pre-push <<'HOOK'
 #!/bin/sh
-: "${PRIVATE_TERMS_FILE:=$HOME/Documents/Kalin's Personal/side-projects/ai-ops-portfolio/private-terms.txt}"
+DEFAULT_TERMS="$HOME/Documents/Kalin's Personal/side-projects/ai-ops-portfolio/private-terms.txt"
+PRIVATE_TERMS_FILE="${PRIVATE_TERMS_FILE:-$DEFAULT_TERMS}"
 export PRIVATE_TERMS_FILE
 exec npx tsx scripts/check-private.ts
 HOOK
