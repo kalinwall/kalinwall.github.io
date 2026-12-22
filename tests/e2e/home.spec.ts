@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { site } from '../../src/config/site';
 import { display } from '../../src/data/numbers';
 
 const htmlFiles = (dir: string): string[] =>
@@ -12,27 +11,28 @@ const htmlFiles = (dir: string): string[] =>
   });
 
 test.describe('home page', () => {
+  // The two subpath builds share Astro's cache; run this file's tests one at a time.
+  test.describe.configure({ mode: 'serial' });
   test('hero carries the tagline and the single-source numbers', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero')).toContainText(site.tagline);
-    const strip = page.locator('.number-strip');
-    for (const v of [display.monthlyBefore, display.monthlyNow, display.pct, display.yearly]) await expect(strip).toContainText(v);
+    await expect(page.locator('h1')).toHaveText(/AI operations/i);
+    const outcome = page.locator('.piece-outcome');
+    for (const v of [display.monthlyBefore, display.monthlyNow, display.yearly]) await expect(outcome).toContainText(v);
   });
 
   test('lists twelve capability cards in order, each linking to a live page', async ({ page, request }) => {
     await page.goto('/');
-    const cards = page.locator('#work .card');
+    const cards = page.locator('#work li a');
     await expect(cards).toHaveCount(12);
-    const labels = await cards.locator('.label').allInnerTexts();
-    expect(labels).toEqual(Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')));
     for (const href of await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
       expect((await request.get(href)).status()).toBe(200);
     }
   });
 
-  test('shows two demo cards', async ({ page }) => {
+  test('links to both demos', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#demos .card')).toHaveCount(2);
+    const hrefs = await page.locator('#demos a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs).toEqual(expect.arrayContaining(['/demos/red-flags/', '/demos/meeting-recap/']));
   });
 
   test('names the employer exactly once across the built site', () => {

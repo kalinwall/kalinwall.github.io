@@ -8,7 +8,7 @@ test('home has brand and quiet contact', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(new RegExp(site.name));
 
-  const headerHrefs = await page.locator('header a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  const headerHrefs = await page.locator('nav[aria-label="Primary"] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(headerHrefs.filter(isContact)).toHaveLength(1);
 
   const footerHrefs = await page.locator('footer a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));

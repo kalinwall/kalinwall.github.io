@@ -1,0 +1,23 @@
+/* Direction C: taste-skill. One sans family (Figtree, OFL), ink on near-white, color reserved for the custom layer. */
+:root {
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --head-weight: 560;
+  --head-tracking: normal;
+  --bg: #fcfcfa;
+  --surface: #f2f2ee;
+  --ink: #131416;
+  --muted: #55585e;
+  --line: #dcdcd6;
+  --accent: #1d6b57;
+  --accent-ink: #ffffff;
+  --radius: 10px;
+  --shadow: none;
+  --label-transform: none;
+  --label-font: var(--font-body);
+  --space: 1.1rem;
+  --measure: 62ch;
+  --page: 1240px;
+  --grid-bg: none;
+}
