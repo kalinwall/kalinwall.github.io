@@ -80,3 +80,29 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card .metric { margin-top: auto; padding-top: 0.75em; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Case study */
+.case-study { padding-top: calc(var(--space) * 2.5); }
+.case-study > h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.3em 0 0.3em; }
+.case-study .lede { font-size: 1.2rem; color: var(--muted); max-width: var(--measure); margin: 0; }
+.case-study .label a { color: inherit; }
+.proves { display: flex; flex-wrap: wrap; gap: 0.5em; list-style: none; padding: 0; margin: calc(var(--space) * 1.25) 0 0; }
+.proves li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2em 0.8em; font-size: 0.85rem; color: var(--muted); background: var(--surface); }
+.case-study .metric { font-family: var(--font-mono); color: var(--accent); font-size: 0.9rem; }
+.flow { margin: calc(var(--space) * 2) 0; }
+.flow ol { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.flow li {
+  position: relative; flex: 1 1 140px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0.75rem 0.9rem; font-size: 0.92rem;
+}
+.flow li::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+.flow figcaption { margin-top: 0.5em; }
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: 1.45rem; margin: 1.8em 0 0.4em; }
+.prose li { margin: 0.35em 0; }
+.table-wrap { overflow-x: auto; margin: calc(var(--space) * 2) 0; }
+.workflow-table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 0.95rem; }
+.workflow-table caption { text-align: left; color: var(--muted); padding-bottom: 0.5em; }
+.workflow-table th, .workflow-table td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--line); }
+.workflow-table tfoot { font-weight: 600; }
+.back { margin-top: calc(var(--space) * 3); }

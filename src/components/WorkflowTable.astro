@@ -1,0 +1,29 @@
+---
+import { workflows, monthlyBeforeMin, monthlyNowMin, display } from '../data/numbers';
+
+const hrs = (min: number) => `~${(min / 60).toFixed(1).replace(/\.0$/, '')} hrs`;
+const per = (w: (typeof workflows)[number]) => (w.beforeMin ? `~${w.beforeMin} min` : `~${Math.round((w.beforeMonthlyMin ?? 0) / (52 / 12) / 60)} hrs/week`);
+---
+
+<div class="table-wrap">
+  <table class="workflow-table">
+    <caption>Six core workflows, for one strategist (estimates)</caption>
+    <thead>
+      <tr><th scope="col">Workflow</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Runs a month</th><th scope="col">Monthly, before → now</th></tr>
+    </thead>
+    <tbody>
+      {workflows.map((w) => (
+        <tr>
+          <th scope="row">{w.name}</th>
+          <td>{per(w)}</td>
+          <td>~{w.nowMin} min</td>
+          <td>{w.runsPerMonth}</td>
+          <td>{hrs(monthlyBeforeMin(w))} → {hrs(monthlyNowMin(w))}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Total</th><td colspan="3"></td><td>{display.monthlyBefore} hrs → {display.monthlyNow} hrs ({display.pct} less)</td></tr>
+    </tfoot>
+  </table>
+</div>

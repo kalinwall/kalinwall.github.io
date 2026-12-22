@@ -1,0 +1,14 @@
+---
+interface Props {
+  steps: string[];
+  label: string;
+}
+const { steps, label } = Astro.props;
+---
+
+<figure class="flow">
+  <ol aria-label={label}>
+    {steps.map((step) => <li>{step}</li>)}
+  </ol>
+  <figcaption class="label">How it fits together</figcaption>
+</figure>
