@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepare": "sh scripts/install-hooks.sh",
+    "check:private": "tsx scripts/check-private.ts"
   },
   "dependencies": {
     "astro": "^7.5.2"
